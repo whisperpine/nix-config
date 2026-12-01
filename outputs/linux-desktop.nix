@@ -1,6 +1,7 @@
 input@{
   nixpkgs,
   nixpkgs-stable,
+  nixpkgs-waybar,
   home-manager,
   sops-nix,
   nix-ld,
@@ -16,6 +17,7 @@ let
       inherit system;
       config.allowUnfree = true;
     };
+    pkgs-waybar = import nixpkgs-waybar { inherit system; };
     # Inhereit variables define above.
     inherit username;
   };
