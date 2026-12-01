@@ -65,7 +65,7 @@ nixpkgs.lib.nixosSystem {
     {
       wsl.enable = true;
       wsl.defaultUser = username;
-      system.stateVersion = "26.05";
+      system.stateVersion = "26.11";
     }
 
     # Home Manager as a module.
