@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Run typos command
         shell: nix shell --inputs-from . nixpkgs#typos --quiet --command bash {0}
         run: typos --hidden --exclude .git --format brief
@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Check the latest commit message
         shell: nix shell --inputs-from . nixpkgs#cocogitto --quiet --command bash {0}
         run: cog check HEAD..HEAD
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Run rumdl command
         shell: nix shell --inputs-from . nixpkgs#rumdl --quiet --command bash {0}
         run: rumdl check .
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Run the script to validate skills
         shell: nix shell --inputs-from ../.. nixpkgs#yq-go --quiet --command bash {0}
         run: sh validate-skills.sh .
@@ -75,7 +75,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Run nix command
         run: nix flake check --impure --all-systems
 
@@ -86,7 +86,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Run nix command
         shell: nix shell --inputs-from . nixpkgs#nixfmt-rs --quiet --command bash {0}
         run: nixfmt --check .
@@ -98,7 +98,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Run shellcheck command
         shell: nix shell --inputs-from . nixpkgs#shellcheck --quiet --command bash {0}
         run: shellcheck ./scripts/*.sh
@@ -110,7 +110,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Run zizmor command
         shell: nix shell --inputs-from . nixpkgs#zizmor --quiet --command bash {0}
         run: zizmor --persona=pedantic .github
