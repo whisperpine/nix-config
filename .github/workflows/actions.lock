@@ -5,21 +5,21 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/checks-pr.yml':
         - 'actions/checkout@v7'
-        - 'cachix/install-nix-action@v31'
+        - 'cachix/install-nix-action@v32'
     '.github/workflows/checks.yml':
         - 'actions/checkout@v7'
-        - 'cachix/install-nix-action@v31'
+        - 'cachix/install-nix-action@v32'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7'
-        - 'cachix/install-nix-action@v31'
+        - 'cachix/install-nix-action@v32'
 dependencies:
     'actions/checkout@v7':
         ref: 'v7'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'cachix/install-nix-action@v31':
-        ref: 'v31'
-        commit: 'sha1-3dc140bfc76c49fbd4dd958429132e3746bcb086'
+    'cachix/install-nix-action@v32':
+        ref: 'v32'
+        commit: 'sha1-382a9ed9481c7c1f94f68b72ef105b3417c73877'
         owner_id: 36824654
         repo_id: 212301524
