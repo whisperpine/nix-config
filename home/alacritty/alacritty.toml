@@ -1,3 +1,5 @@
+#:tombi schema.strict = false
+
 [terminal]
 shell = "/etc/profiles/per-user/yusong/bin/zsh"
 
@@ -13,7 +15,7 @@ padding = { x = 12, y = 12 }
 dynamic_title = false
 dimensions = { columns = 121, lines = 39 }
 position = { x = 650, y = 300 }
-decorations = "None"
+decorations = "none"
 option_as_alt = "Both"
 
 [mouse]

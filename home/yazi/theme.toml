@@ -3,7 +3,7 @@
 
 [mgr]
 border_symbol = "│"
-border_style = { fg = "#0d0d0d" } # black
+border_style = { fg = "#0d0d0d" }  # black
 
 [status]
 sep_left = { open = "", close = "" }
@@ -11,8 +11,8 @@ sep_right = { open = "", close = "" }
 
 [mode]
 # Default bg.
-normal_main = { fg = "#202020", bg = "#81a2be" } # blue
-select_main = { fg = "#202020", bg = "#cc6666" } # red
+normal_main = { fg = "#202020", bg = "#81a2be" }  # blue
+select_main = { fg = "#202020", bg = "#cc6666" }  # red
 unset_main = { fg = "#202020", bg = "#de935f" }  # yellow
 
 [indicator]
