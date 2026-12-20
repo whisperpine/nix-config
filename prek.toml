@@ -53,9 +53,20 @@ priority = 100
 
 [[repos.hooks]]
 id = "rumdl"
-name = "lint markdown files"
+name = "check markdown files by rumdl"
 language = "system"
 entry = "rumdl check ."
+pass_filenames = false
+priority = 100
+
+[[repos.hooks]]
+id = "tombi"
+name = "check toml files by tombi"
+language = "system"
+entry = """sh -c '\
+tombi format --check --error-on-warnings &&\
+tombi lint --error-on-warnings \
+'"""
 pass_filenames = false
 priority = 100
 
