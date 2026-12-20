@@ -92,7 +92,7 @@ in
     jinja-lsp # jinja
     vale # English
     texlab # latex
-    taplo # toml
+    tombi # toml
     gopls # go
     nixd # nix
     zls # zig

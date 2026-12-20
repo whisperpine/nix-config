@@ -264,7 +264,7 @@ vim.lsp.enable {
   "hyprls",
   "gopls",
   "rumdl",
-  "taplo",
+  "tombi",
   "qmlls",
   "biome",
   "tsc",
