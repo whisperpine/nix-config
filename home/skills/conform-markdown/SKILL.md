@@ -1,8 +1,8 @@
 ---
 description: >
   Ensures markdown files conform to rumdl linting rules and personal formatting
-  preferences. Use when creating or editing .md files, or when user mentions
-  formatting, linting, or rumdl.
+  preferences. Use when creating or editing markdown files (*.md), or when user
+  mentions formatting, linting, or rumdl.
 name: conform-markdown
 ---
 
