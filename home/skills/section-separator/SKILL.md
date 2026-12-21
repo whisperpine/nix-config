@@ -1,7 +1,7 @@
 ---
 description: >
   Formats section separator comments in source files. Use when writing or
-  editing comments that may function as section separators.
+  editing code comments that may function as section separators.
 name: section-separator
 ---
 
