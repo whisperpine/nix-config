@@ -32,14 +32,6 @@ Originated from [mattpocock/skills](https://github.com/mattpocock/skills):
 - [to-prd](./to-prd/SKILL.md) (user-invoked)
 - [write-skills](./write-skills/SKILL.md) (user-invoked)
 
-Originated from [vercel-labs/skills](https://github.com/vercel-labs/skills):
-
-- [find-skills](./find-skills/SKILL.md)
-
-Originated from [cli/cli](https://github.com/cli/cli):
-
-- [gh-cli](./gh-cli/SKILL.md)
-
 ## Installed Skills
 
 These skills are installed from external sources and kept intact
