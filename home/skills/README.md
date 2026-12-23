@@ -28,7 +28,7 @@ Originated from [mattpocock/skills](https://github.com/mattpocock/skills):
 - [implement](./implement/SKILL.md) (user-invoked)
 - [setup-repo-once](./setup-repo-once/SKILL.md) (user-invoked)
 - [tdd](./tdd/SKILL.md)
-- [to-issues](./to-issues/SKILL.md) (user-invoked)
+- [to-tickets](./to-tickets/SKILL.md) (user-invoked)
 - [to-spec](./to-spec/SKILL.md) (user-invoked)
 - [wait-what](./wait-what/SKILL.md) (user-invoked)
 - [write-skills](./write-skills/SKILL.md) (user-invoked)
