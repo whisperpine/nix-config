@@ -1,6 +1,4 @@
 {
-  "version": 3,
-  "skills": {},
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -10,13 +8,18 @@
     "codex",
     "cursor",
     "droid",
+    "fx",
     "gemini-cli",
     "github-copilot",
+    "goose",
     "kilo",
     "kimi-code-cli",
     "opencode",
     "pi",
     "warp",
-    "zed"
-  ]
+    "zed",
+    "zencoder"
+  ],
+  "skills": {},
+  "version": 3
 }
