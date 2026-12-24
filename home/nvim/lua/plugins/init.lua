@@ -90,40 +90,6 @@ return {
   },
 
   {
-    "rcarriga/nvim-notify",
-    init = function()
-      vim.notify = require "notify"
-    end,
-    opts = {
-      -- Possible values: fade, fade_in_slide_out, no_animation, slide, static.
-      stages = "static",
-      -- Possible values: default, minimal, simple, compact.
-      render = "compact",
-      background_colour = "FloatShadow",
-      timeout = 5000,
-      -- Config notification window.
-      on_open = function(win)
-        local config = vim.api.nvim_win_get_config(win)
-        config.border = "solid"
-        vim.api.nvim_win_set_config(win, config)
-      end,
-    },
-    keys = {
-      { "<leader>fn", "<cmd> Telescope notify <cr>", desc = "telescope notify" },
-    },
-  },
-
-  {
-    "folke/noice.nvim",
-    event = "VeryLazy",
-    opts = require "configs.noice",
-    dependencies = {
-      "MunifTanjim/nui.nvim",
-      "rcarriga/nvim-notify",
-    },
-  },
-
-  {
     "chomosuke/typst-preview.nvim",
     ft = "typst",
     opts = {},

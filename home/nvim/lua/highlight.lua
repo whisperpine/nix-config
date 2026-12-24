@@ -19,6 +19,13 @@ hl(0, "SnacksIndent", { fg = "#313335" })
 hl(0, "SnacksIndentScope", { fg = "#434547" })
 hl(0, "SnacksIndentHidden", {})
 
+-- Lighter background for Snacks notifier windows (compact and minimal styles).
+local notifier_hl = { fg = "#c5c8c6", bg = "#383838" }
+hl(0, "SnacksNotifierMinimal", notifier_hl)
+for _, level in ipairs { "Trace", "Debug", "Info", "Warn", "Error" } do
+  hl(0, "SnacksNotifier" .. level, notifier_hl)
+end
+
 ----- Nix -----
 hl(0, "@lsp.type.operator.nix", { link = "" })
 hl(0, "@lsp.type.property.nix", { link = "" })
