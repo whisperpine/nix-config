@@ -49,9 +49,6 @@ local opts = {
       auto_show_delay_ms = 0,
       window = { border = "single" },
     },
-    -- From nvchad/ui plugin:
-    -- https://github.com/NvChad/ui/blob/v3.0/lua/nvchad/blink/init.lua
-    menu = require("nvchad.blink").menu,
   },
 
   -- Default list of enabled providers defined so that you can extend it
@@ -73,6 +70,10 @@ local opts = {
 
 M.opts = function()
   dofile(vim.g.base46_cache .. "blink")
+  -- From nvchad/ui plugin:
+  -- https://github.com/NvChad/ui/blob/v3.0/lua/nvchad/blink/init.lua
+  -- Set here so nvchad/ui is loaded before this module is required.
+  opts.completion.menu = require("nvchad.blink").menu
   return opts
 end
 
