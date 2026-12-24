@@ -30,14 +30,10 @@ in
     # neovim-nightly-overlay.packages.${pkgs.system}.default
 
     # --- required by neovim plugins --- #
-    lua5_1 # lazy.nvim
-    luajitPackages.luarocks # lazy.nvim
     tree-sitter # nvim-treesitter
     yarn-berry # markdown-preview.nvim
     nodejs_22 # markdown-preview.nvim
-    imagemagick # snacks.nvim
     ripgrep # telescope.nvim
-    gnumake # avante.nvim
     zk # zk-nvim
 
     # --- formatters and linters --- #
@@ -58,7 +54,6 @@ in
     sqruff # sql
     nixfmt-rs # nix
     stylua # lua
-    kdlfmt # kdl
     shfmt # shell
     typos # spell checker
     rumdl # markdown
