@@ -8,7 +8,7 @@ M = {
   -- Any file larger than this will effectively be ignored.
   max_file_size = 10.0,
   -- Filetypes this plugin will run on.
-  file_types = { "markdown", "Avante" },
+  file_types = { "markdown" },
   -- Vim modes that will show a rendered view of the markdown file.
   -- All other modes will be unaffected by this plugin.
   render_modes = { "n", "c" },

@@ -45,7 +45,6 @@ return {
 
   {
     "kylechui/nvim-surround",
-    dependencies = { "wellle/targets.vim" },
     event = "BufReadPost",
     opts = {},
   },
@@ -58,7 +57,7 @@ return {
     },
     event = "BufReadPost",
     opts = require "configs.render-markdown",
-    ft = { "markdown", "Avante" },
+    ft = { "markdown" },
     keys = {
       {
         "<leader>mr",

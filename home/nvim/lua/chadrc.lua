@@ -58,7 +58,7 @@ M.base46 = {
   -- Extra integrations.
   -- Compiled files are located under "~/.local/share/nvim/base46".
   -- Note: REINSTALL "base46" plugin after altering this attribute.
-  integrations = { "avante", "trouble" },
+  integrations = { "trouble" },
 }
 
 M.ui = {
