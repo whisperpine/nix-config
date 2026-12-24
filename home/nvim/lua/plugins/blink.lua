@@ -74,7 +74,10 @@ M.opts = function()
   -- From nvchad/ui plugin:
   -- https://github.com/NvChad/ui/blob/v3.0/lua/nvchad/blink/init.lua
   -- Set here so nvchad/ui is loaded before this module is required.
-  opts.completion.menu = require("nvchad.blink").menu
+  -- NvChad disables Blink's scrollbar; re-enable it while keeping its menu style.
+  local menu = vim.deepcopy(require("nvchad.blink").menu)
+  menu.scrollbar = true
+  opts.completion.menu = menu
   return opts
 end
 
