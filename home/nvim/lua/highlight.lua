@@ -13,6 +13,12 @@ hl(0, "DiagnosticUnnecessary", { underdotted = true })
 hl(0, "DiagnosticUnderlineError", { bg = "#633131", underdotted = true })
 -- hl(0, "DiagnosticUnderlineError", { bg = "#cc6666", fg = "#202020" })
 
+----- Snacks -----
+-- Indent guide colors (previously matched indent-blankline's IblIndent and IblScope).
+hl(0, "SnacksIndent", { fg = "#313335" })
+hl(0, "SnacksIndentScope", { fg = "#434547" })
+hl(0, "SnacksIndentHidden", {})
+
 ----- Nix -----
 hl(0, "@lsp.type.operator.nix", { link = "" })
 hl(0, "@lsp.type.property.nix", { link = "" })

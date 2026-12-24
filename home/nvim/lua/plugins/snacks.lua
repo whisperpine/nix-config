@@ -6,9 +6,25 @@ M = {
   lazy = false,
 }
 
+M.init = function()
+  require("configs.snacks-indent").setup()
+end
+
 M.opts = {
   -- image = { enabled = true }, -- image viewer using Kitty Graphics Protocol
   -- bigfile = { enabled = true }, -- prevents LSP attaching to bigfile
+  indent = {
+    enabled = true,
+    indent = { char = "│", hl = "SnacksIndent" },
+    scope = {
+      enabled = true,
+      char = "│",
+      hl = "SnacksIndentScope",
+      underline = false,
+    },
+    chunk = { enabled = false },
+    animate = { enabled = false },
+  },
   input = { enabled = true }, -- better `vim.ui.input` (e.g. when renaming)
   picker = { enabled = true, prompt = "" }, -- a modern fuzzy-finder akin to telescope
   scope = { enabled = true }, -- scope detection based on treesitter or indent
