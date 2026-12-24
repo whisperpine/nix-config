@@ -60,10 +60,10 @@ M.config = function(_, opts)
     end,
   })
 
-  -- Add autocmd to start treesitter (for "sh" filetype).
+  -- Add autocmd to start treesitter (for "sh" and "env" filetypes).
   vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("TreesitterStartSh", { clear = true }),
-    pattern = { "sh", "dotenv" },
+    pattern = { "sh", "env" },
     callback = function(args)
       vim.treesitter.start(args.buf, "bash")
       vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"

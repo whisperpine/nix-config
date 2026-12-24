@@ -58,6 +58,18 @@ map({ "n", "t" }, "<A-i>", function()
 end, { desc = "terminal toggle floating term" })
 
 -- Diagnostic.
+map("n", "[d", function()
+  vim.diagnostic.jump { count = -1 }
+end, { noremap = true, desc = "diagnostic prev" })
+map("n", "]d", function()
+  vim.diagnostic.jump { count = 1 }
+end, { noremap = true, desc = "diagnostic next" })
+map("n", "[e", function()
+  vim.diagnostic.jump { count = -1, severity = vim.diagnostic.severity.ERROR }
+end, { noremap = true, desc = "diagnostic prev error" })
+map("n", "]e", function()
+  vim.diagnostic.jump { count = 1, severity = vim.diagnostic.severity.ERROR }
+end, { noremap = true, desc = "diagnostic next error" })
 map("n", "<leader>dt", function()
   vim.diagnostic.enable(not vim.diagnostic.is_enabled { bufnr = 0 }, { bufnr = 0 })
 end, { noremap = true, desc = "toggle buffer diagnostic" })
@@ -73,15 +85,5 @@ map("n", "K", function()
   if #clients <= 0 then
     return
   end
-  local ft = vim.bo.filetype
-  local lspsaga_hover_filetypes = {}
-  if vim.tbl_contains(lspsaga_hover_filetypes, ft) then
-    -- The native keymap for "K" in normal mode is `vim.lsp.buf.hover`.
-    -- But some language servers will show unexpected backslash before certain
-    -- punctuation (e.g. vscode-langservers-extracted, basedpyright).
-    -- By leveraging lspsaga, we can work around this issues.
-    require("lspsaga.hover"):render_hover_doc()
-  else
-    vim.lsp.buf.hover { border = "single" }
-  end
+  vim.lsp.buf.hover { border = "single" }
 end, { desc = "LSP show details", silent = true, noremap = true })

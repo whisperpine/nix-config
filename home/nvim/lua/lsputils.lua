@@ -47,32 +47,6 @@ M.on_attach = function(_, bufnr)
     "<cmd> Telescope diagnostics <cr>",
     { desc = "telescope workspace diagnostics" }
   )
-  map("n", "[d", function()
-    vim.diagnostic.jump {
-      count = -1,
-      float = true,
-    }
-  end, { desc = "lspsaga diagnostic prev" })
-  map("n", "]d", function()
-    vim.diagnostic.jump {
-      count = 1,
-      float = true,
-    }
-  end, { desc = "lspsaga diagnostic next" })
-  map("n", "[e", function()
-    vim.diagnostic.jump {
-      count = -1,
-      float = true,
-      severity = vim.diagnostic.severity.ERROR,
-    }
-  end, { desc = "diagnostic prev error" })
-  map("n", "]e", function()
-    vim.diagnostic.jump {
-      count = 1,
-      float = true,
-      severity = vim.diagnostic.severity.ERROR,
-    }
-  end, { desc = "diagnostic next error" })
 end
 
 M.capabilities = vim.lsp.protocol.make_client_capabilities()
@@ -97,8 +71,10 @@ M.capabilities.textDocument.completion.completionItem = {
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
-    ---@diagnostic disable-next-line: undefined-global
-    M.on_attach(_, args.buf)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client then
+      M.on_attach(client, args.buf)
+    end
   end,
 })
 
@@ -233,8 +209,6 @@ vim.lsp.enable {
   -- ### written by myself ###
   "rust_analyzer",
   "wgsl_analyzer",
-  -- "harper_ls",
-  -- "kdl_ls",
   "lua_ls",
 
   -- ### written by lspconfig ###

@@ -3,6 +3,7 @@ local M = {}
 M = {
   defaults = { lazy = true },
   install = { colorscheme = { "nvchad" } },
+  rocks = { enabled = false },
 }
 
 M.ui = {

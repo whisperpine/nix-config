@@ -2,8 +2,6 @@
 -- Assign filetype according to path or name pattern.
 vim.filetype.add {
   extension = {
-    env = "dotenv",
-    jinja = "jinja",
     jinja2 = "jinja",
     j2 = "jinja",
     service = "systemd",
@@ -14,14 +12,12 @@ vim.filetype.add {
     anki = "anki",
   },
   filename = {
-    [".envrc"] = "sh",
     [".sqruff"] = "ini",
     ["terraform.tfstate"] = "json",
     ["terraform.tfstate.backup"] = "json",
     ["helmfile.yaml"] = "helm",
   },
   pattern = {
-    [".env.*"] = "dotenv",
     [".*/templates/.*%.yaml"] = "helm",
     [".*/templates/.*%.tpl"] = "helm",
     [".*/conf.d/default.conf"] = "nginx",
@@ -43,14 +39,23 @@ vim.filetype.add {
 }
 
 -- Enable inlay hints.
-vim.lsp.inlay_hint.enable(true, { 0 })
+vim.lsp.inlay_hint.enable(true)
 
 -- Configure diagnostic text.
+local function on_diagnostic_jump(_, bufnr)
+  vim.diagnostic.open_float {
+    bufnr = bufnr,
+    scope = "cursor",
+    focus = false,
+  }
+end
+
 vim.diagnostic.config {
   underline = true,
   virtual_text = true,
   severity_sort = true,
   float = { border = "single" },
+  jump = { on_jump = on_diagnostic_jump },
   signs = {
     text = {
       [vim.diagnostic.severity.ERROR] = "󰅙",
