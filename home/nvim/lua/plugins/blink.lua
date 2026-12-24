@@ -13,7 +13,8 @@ local opts = {
     ["<C-e>"] = { "hide", "fallback" },
     ["<C-y>"] = { "select_and_accept", "fallback" },
     ["<cr>"] = { "select_and_accept", "fallback" },
-    ["<Tab>"] = { "select_and_accept", "fallback" },
+    ["<Tab>"] = { "select_and_accept", "snippet_forward", "fallback" },
+    ["<S-Tab>"] = { "snippet_backward", "fallback" },
 
     ["<C-p>"] = { "select_prev", "fallback_to_mappings" },
     ["<C-n>"] = { "select_next", "fallback_to_mappings" },
