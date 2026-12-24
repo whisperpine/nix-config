@@ -12,7 +12,7 @@ M.on_attach = function(_, bufnr)
   local function opts(desc)
     return { buffer = bufnr, desc = "LSP " .. desc }
   end
-  map("n", "grn", vim.lsp.buf.rename, opts "rename")
+  -- map("n", "grn", vim.lsp.buf.rename, opts "rename")
   map("n", "gra", vim.lsp.buf.code_action, opts "code action")
   map("n", "<leader>cs", function()
     vim.lsp.buf.signature_help { border = "single" }
@@ -49,26 +49,6 @@ M.on_attach = function(_, bufnr)
   )
 end
 
-M.capabilities = vim.lsp.protocol.make_client_capabilities()
-M.capabilities.workspace.didChangeConfiguration.dynamicRegistration = true
-M.capabilities.textDocument.completion.completionItem = {
-  documentationFormat = { "markdown", "plaintext" },
-  snippetSupport = true,
-  preselectSupport = true,
-  insertReplaceSupport = true,
-  labelDetailsSupport = true,
-  deprecatedSupport = true,
-  commitCharactersSupport = true,
-  tagSupport = { valueSet = { 1 } },
-  resolveSupport = {
-    properties = {
-      "documentation",
-      "detail",
-      "additionalTextEdits",
-    },
-  },
-}
-
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local client = vim.lsp.get_client_by_id(args.data.client_id)
@@ -79,8 +59,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 -- Default config for all language servers.
+-- Merge Blink's completion capabilities with Neovim's defaults.
 vim.lsp.config("*", {
-  capabilities = M.capabilities,
+  capabilities = require("blink.cmp").get_lsp_capabilities({}, true),
 })
 
 -- Configure yamlls.
