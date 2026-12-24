@@ -128,7 +128,7 @@ o.spell = false
 o.spelllang = "en_us,cjk,yusong"
 -- Fold by treesitter.
 o.foldmethod = "expr"
-o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+o.foldexpr = vim.treesitter.foldexpr
 o.foldlevelstart = 99
 -- Indenting.
 o.shiftwidth = 4 -- number of spaces to use when (auto)indenting
@@ -142,3 +142,5 @@ o.mouse = "a"
 o.laststatus = 3
 -- `c:ver25` set the cursor as a vertical line.
 o.guicursor = "n-v-sm:block,c:ver25,i-ci-ve:ver25,r-cr-o:hor20"
+-- Use square corners for floating windows (including Snacks picker).
+o.winborder = "single"

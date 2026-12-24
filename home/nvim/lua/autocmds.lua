@@ -59,7 +59,7 @@ autocmd("FileType", {
   end,
 })
 
--- Use the neovim's native indentexpr for rust.
+-- Use Neovim's native indentexpr for Rust instead of nvim-treesitter's.
 autocmd("FileType", {
   group = augroup("SetIndentExprRust", { clear = true }),
   pattern = "rust",

@@ -40,6 +40,8 @@ M.config = function(_, opts)
   require("nvim-treesitter").install(parsers_to_install)
   require("nvim-treesitter").uninstall(parsers_to_uninstall, { summary = true })
 
+  local indentexpr = require("nvim-treesitter").indentexpr
+
   -- for index, value in ipairs(ensure_installed) do
   --   -- Only use dockerfile parse in markdown files (code block). Don't start
   --   -- treesitter when the filetype is dockerfile, because of existing issues.
@@ -56,7 +58,10 @@ M.config = function(_, opts)
       -- Syntax highlighting, provided by Neovim.
       vim.treesitter.start(args.buf)
       -- Indentation, provided by nvim-treesitter.
-      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      -- Rust uses Neovim's native indentexpr instead (see autocmds.lua).
+      if vim.bo[args.buf].filetype ~= "rust" then
+        vim.bo[args.buf].indentexpr = indentexpr
+      end
     end,
   })
 
@@ -66,7 +71,7 @@ M.config = function(_, opts)
     pattern = { "sh", "env" },
     callback = function(args)
       vim.treesitter.start(args.buf, "bash")
-      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      vim.bo[args.buf].indentexpr = indentexpr
     end,
   })
 
@@ -76,7 +81,7 @@ M.config = function(_, opts)
     pattern = { "terraform-test" },
     callback = function(args)
       vim.treesitter.start(args.buf, "terraform")
-      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      vim.bo[args.buf].indentexpr = indentexpr
     end,
   })
 
@@ -86,7 +91,7 @@ M.config = function(_, opts)
     pattern = { "qml" },
     callback = function(args)
       vim.treesitter.start(args.buf, "qmljs")
-      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      vim.bo[args.buf].indentexpr = indentexpr
     end,
   })
 
@@ -96,7 +101,7 @@ M.config = function(_, opts)
     pattern = { "javascriptreact", "typescriptreact" },
     callback = function(args)
       vim.treesitter.start(args.buf)
-      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      vim.bo[args.buf].indentexpr = indentexpr
     end,
   })
 
@@ -106,7 +111,7 @@ M.config = function(_, opts)
     pattern = { "yaml.ansible", "yaml.cloudformation" },
     callback = function(args)
       vim.treesitter.start(args.buf, "yaml")
-      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      vim.bo[args.buf].indentexpr = indentexpr
     end,
   })
 
@@ -116,7 +121,7 @@ M.config = function(_, opts)
     pattern = { "jsonc" },
     callback = function(args)
       vim.treesitter.start(args.buf, "json")
-      vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      vim.bo[args.buf].indentexpr = indentexpr
     end,
   })
 end
