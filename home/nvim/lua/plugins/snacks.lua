@@ -2,23 +2,40 @@ local M = {}
 
 -- Hide noisy notifications (migrated from the old noice.nvim routes).
 local ignored_notifications = {
+  -- neovim native man.lua --
+  "man.lua: no manual entry for",
+  -- lazy.nvim --
   "Config Change Detected. Reloading...",
+  -- vim.lsp --
   "No code actions available",
-  "Empty hover response",
-  "No signature help available",
-  "No information available",
-  "No diagnostics found",
-  "No changes found",
-  "Nothing currently selected",
-  "All parsers are up-to-date!",
-  "Formatter failed.",
-  "response of request method textDocument/definition is empty",
   'method "textDocument/hover" is not supported',
   'method "textDocument/signatureHelp" is not supported',
   "method textDocument/signatureHelp is not supported",
   "Client marksman quit with exit code 1 and signal 0",
-  "man.lua: no manual entry for",
+  "No signature help available",
+  "Empty hover response",
+  -- trouble.nvim --
+  "No information available",
+  -- telescope.nvim --
+  "No changes found",
+  "Nothing currently selected",
+  "No diagnostics found",
+  -- nvim-treesitter --
+  "All parsers are up-to-date!",
+  -- conform.nvim --
+  "Formatter failed.",
+  -- lspsaga --
+  "response of request method textDocument/definition is empty",
+  -- inotify --
   "inotify:",
+  -- nvim-tree.lua --
+  "cut to clipboard",
+  "added to clipboard",
+  "removed from clipboard",
+  "to system clipboard",
+  "was properly created",
+  "was properly removed",
+  "%->",
 }
 
 local function notifier_filter(notif)
