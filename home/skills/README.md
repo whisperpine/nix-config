@@ -26,6 +26,7 @@ Originated from [mattpocock/skills](https://github.com/mattpocock/skills):
 - [grilling](./grilling/SKILL.md)
 - [handoff](./handoff/SKILL.md) (user-invoked)
 - [implement](./implement/SKILL.md) (user-invoked)
+- [prototype](./prototype/SKILL.md) (user-invoked)
 - [setup-repo-once](./setup-repo-once/SKILL.md) (user-invoked)
 - [tdd](./tdd/SKILL.md)
 - [to-tickets](./to-tickets/SKILL.md) (user-invoked)
