@@ -26,6 +26,11 @@ return {
   },
 
   {
+    "wellle/targets.vim",
+    event = "BufReadPost",
+  },
+
+  {
     "kylechui/nvim-surround",
     event = "BufReadPost",
     opts = {},
