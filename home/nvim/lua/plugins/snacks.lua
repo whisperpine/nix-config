@@ -81,6 +81,7 @@ M.opts = {
     style = minimal_solid,
     filter = notifier_filter,
     margin = { right = 0 },
+    gap = 1,
   },
 }
 
