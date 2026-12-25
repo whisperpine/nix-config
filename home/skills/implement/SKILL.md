@@ -1,17 +1,21 @@
 ---
-description: Implement a piece of work based on a PRD or set of issues.
+description: Implement a piece of work based on a spec or set of tickets.
 disable-model-invocation: true
 name: implement
 ---
 
 # Implement
 
-Implement the work described by the user in the PRD or issues.
+Implement the work described by the user in the spec or tickets.
 
-Use /tdd where possible, at pre-agreed seams.
+If the user passes a ticket reference, fetch it (and its spec, if any) from the
+issue tracker and state its title before starting. If the reference is
+ambiguous, ask.
 
-Run typechecking regularly, single test files regularly,
-and the full test suite once at the end.
+Call the Skill tool with "tdd" where possible, at pre-agreed seams.
+
+Run typechecking regularly, single test files regularly, and the full test suite
+once at the end.
 
 Make implementations on a new branch and create a dedicated pull request if
 there isn't one, otherwise commit your work to the current branch which should
@@ -27,4 +31,5 @@ since the code diff reveals all details and is the single source of truth. Keep
 PR's description concise. Treat it as part of the commit message. Assume that
 the PR will be squash merged with PR title and description as the commit message.
 
-Once done, use /review to review the work.
+Once done, commit your work. Then call the Skill tool with "code-review" to
+review all commits made in this session. Commit any fixes on top.

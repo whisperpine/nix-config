@@ -27,11 +27,8 @@ If not, tell the user to run `/setup-repo-once`.
 
 Check with the user that these seams match their expectations.
 
-3. Write the PRD using the template below, then publish it to the project issue
-   tracker. The issue title must start with `[PRD]` followed by a lowercase
-   description (acronyms and proper terms keep their casing). Example: `[PRD] forex
-   cash balances as positions`. Apply the `s-for-human` triage label - no need
-   for additional triage.
+3. Write the spec using the template below, then publish it to the project issue
+   tracker. Apply the `s-for-human` triage label - no need for additional triage.
 
 <spec-template>
 
