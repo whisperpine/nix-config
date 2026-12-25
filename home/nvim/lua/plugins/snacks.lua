@@ -45,6 +45,36 @@ local function minimal_solid(buf, notif, ctx)
   })
 end
 
+-- Keep picker borders square without changing the global `winborder` option.
+local function use_single_picker_borders(layout)
+  local function apply(widget)
+    if widget.border == true then
+      widget.border = "single"
+    end
+    for _, child in ipairs(widget) do
+      apply(child)
+    end
+  end
+  apply(layout.layout)
+  return layout
+end
+
+-- Wrap layouts' own config hooks (e.g. ui.select's list-height hook).
+local function single_picker_borders(opts)
+  if type(opts.layout) == "string" then
+    opts.layout = { preset = opts.layout }
+  end
+  if type(opts.layout) ~= "table" then
+    return opts
+  end
+  local layout_config = opts.layout.config
+  opts.layout.config = function(layout)
+    layout = layout_config and layout_config(layout) or layout
+    return use_single_picker_borders(layout)
+  end
+  return opts
+end
+
 M = {
   "folke/snacks.nvim",
   priority = 1000,
@@ -70,8 +100,15 @@ M.opts = {
     chunk = { enabled = false },
     animate = { enabled = false },
   },
-  input = { enabled = true }, -- better `vim.ui.input` (e.g. when renaming)
-  picker = { enabled = true, prompt = "" }, -- a modern fuzzy-finder akin to telescope
+  input = {
+    enabled = true,
+    win = { border = "single" },
+  }, -- better `vim.ui.input` (e.g. when renaming)
+  picker = {
+    enabled = true,
+    prompt = "",
+    config = single_picker_borders,
+  }, -- a modern fuzzy-finder akin to telescope
   scope = { enabled = true }, -- scope detection based on treesitter or indent
   -- words = { enabled = true, debounce = 50 }, -- auto-show LSP references and quickly navigate between them
   gh = { enabled = true }, -- github cli integration
@@ -82,6 +119,11 @@ M.opts = {
     filter = notifier_filter,
     margin = { right = 0 },
     gap = 1,
+  },
+  styles = {
+    notification_history = {
+      border = "single",
+    },
   },
 }
 

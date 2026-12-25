@@ -142,5 +142,3 @@ o.mouse = "a"
 o.laststatus = 3
 -- `c:ver25` set the cursor as a vertical line.
 o.guicursor = "n-v-sm:block,c:ver25,i-ci-ve:ver25,r-cr-o:hor20"
--- Use square corners for floating windows (including Snacks picker).
-o.winborder = "single"
