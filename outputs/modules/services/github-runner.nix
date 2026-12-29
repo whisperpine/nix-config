@@ -31,7 +31,7 @@ let
         workDir = workDir runner;
         serviceOverrides.ExecStartPre = [ "+${chownWorkDir runner}" ];
       };
-      systemd.tmpfiles.rules = [ "d ${workDir runner} 0777 root root -" ];
+      systemd.tmpfiles.rules = [ "d ${workDir runner} 0700 root root -" ];
     };
   whisperpine =
     { repo, index }:
@@ -49,7 +49,7 @@ let
         workDir = workDir runner;
         serviceOverrides.ExecStartPre = [ "+${chownWorkDir runner}" ];
       };
-      systemd.tmpfiles.rules = [ "d ${workDir runner} 0777 root root -" ];
+      systemd.tmpfiles.rules = [ "d ${workDir runner} 0700 root root -" ];
     };
 in
 {
