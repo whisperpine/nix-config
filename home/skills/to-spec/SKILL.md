@@ -9,10 +9,12 @@ name: to-spec
 # To Spec
 
 This skill takes the current conversation context and codebase understanding and
-produces a spec. Do NOT interview the user; just synthesize what you already know.
+produces a spec. Do NOT interview the user; just synthesize what you already
+know.
 
-The issue tracker and triage label vocabulary should have been provided to you.
-If not, tell the user to run `/setup-repo-once`.
+The issue tracker and label vocabulary should have been provided to you; label
+conventions live in `docs/agents/labels.md`. If not, tell the user to run
+`/setup-repo-once`.
 
 ## Process
 
@@ -28,7 +30,10 @@ If not, tell the user to run `/setup-repo-once`.
 Check with the user that these seams match their expectations.
 
 3. Write the spec using the template below, then publish it to the project issue
-   tracker. Apply the `s-for-human` triage label - no need for additional triage.
+   tracker. Apply the configured ready-for-human triage role from
+   `docs/agents/labels.md` - no need for additional triage. Specs are managed by
+   humans for review and breakdown, while remaining shared context for agents
+   implementing their sub-issues.
 
 <spec-template>
 
@@ -42,7 +47,8 @@ The solution to the problem, from the user's perspective.
 
 ## User Stories
 
-A LONG, numbered list of user stories. Each user story should be in the format of:
+A LONG, numbered list of user stories. Each user story should be in the format
+of:
 
 1. As an <actor>, I want a <feature>, so that <benefit>
 

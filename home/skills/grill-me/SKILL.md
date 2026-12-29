@@ -6,4 +6,4 @@ name: grill-me
 
 # Grill Me
 
-Run a `/grilling` session.
+Call the Skill tool with "grilling".

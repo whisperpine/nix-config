@@ -12,4 +12,4 @@ The PR title becomes the merge commit message on the main branch.
 PR titles follow the "Conventional Commits" format:
 `<type>[scope]: <description>`.
 
-Refer to the /conventional-commits skill as well.
+Call the Skill tool with "conventional-commits" as well.

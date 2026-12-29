@@ -1,6 +1,6 @@
 # UI Prototype
 
-Generate **several radically different UI variations** on a single route,
+Generate *several radically different UI variations* on a single route,
 switchable from a floating bottom bar. The user flips between variants in the
 browser, picks one (or steals bits from each), then throws the rest away.
 
@@ -59,7 +59,8 @@ In both sub-shapes the floating bottom bar is identical.
 Default to *3 variants*. More than 5 stops being radically different and
 starts being noise, so cap there.
 
-Write down the plan in one line, in the prototype's location or a top-of-file comment:
+Write down the plan in one line, in the prototype's location or a top-of-file
+comment:
 
 > "Three variants of the settings page, switchable via `?variant=`, on the
 > existing `/settings` route."
@@ -75,7 +76,7 @@ Draft each variant. Hold each one to:
   plain CSS, whatever).
 - A clear exported component name, e.g. `VariantA`, `VariantB`, `VariantC`.
 
-Variants must be **structurally different**: different layout, different
+Variants must be *structurally different*: different layout, different
 information hierarchy, different primary affordance, not just different colours.
 Three slightly-tweaked card grids isn't a UI prototype, it's wallpaper. If two
 drafts come out too similar, redo one with explicit "do not use a card grid"
@@ -118,12 +119,13 @@ Behaviour:
 - Clicking an arrow updates the URL search param (use the framework's router,
   e.g. `router.replace` on Next, `navigate` on React Router, etc) so the variant
   is shareable and reload-stable.
-- Keyboard: `←` and `→` arrow keys also cycle. Don't intercept arrow keys when
+- Keyboard: Left and Right arrow keys also cycle. Don't intercept arrow keys when
   an `<input>`, `<textarea>`, or `[contenteditable]` is focused.
 - Visually distinct from the page (e.g. high-contrast pill, subtle shadow) so
   it's obviously not part of the design being evaluated.
 - Hidden in production builds: gate on `process.env.NODE_ENV !== 'production'`
-  or an equivalent check, so a stray prototype merge can't ship the bar to users.
+  or an equivalent check, so a stray prototype merge can't ship the bar to
+  users.
 
 Put the switcher in a single shared component so both sub-shapes can reuse it.
 Locate it wherever shared UI lives in the project.
@@ -137,8 +139,8 @@ with the sidebar from C"*, which is the actual design they want.
 ### 6. Capture the Answer and Clean Up
 
 Once a variant has won, capture the answer (which variant and why), then capture
-the prototype the way the [SKILL](./SKILL.md) describes. Fold the winner into the
-real code and move the rest onto the throwaway branch, not into main:
+the prototype the way the [SKILL](./SKILL.md) describes. Fold the winner into
+the real code and move the rest onto the throwaway branch, not into main:
 
 - Sub-shape A: fold the winner into the existing page; drop the losing variants
   and the switcher from main.
