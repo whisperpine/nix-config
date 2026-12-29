@@ -57,8 +57,6 @@
 
   # Enable OpenRGB.
   services.hardware.openrgb.enable = true;
-  # Add OpenRGB udev rules to allow access without running as root.
-  services.udev.extraRules = lib.readFile "${pkgs.openrgb}/lib/udev/rules.d/60-openrgb.rules";
   # Disable RGB lighting. The D_LED headers default to 0 LEDs, so they must
   # be resized before any color/mode command has an effect. OpenRGB has no
   # "Off" mode for the motherboard or GPU; Direct black is their off state.
