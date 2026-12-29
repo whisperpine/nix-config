@@ -7,7 +7,10 @@ let
   fuzzelDict = "${repoDir}/home/fuzzel/fuzzel-dict.sh";
 in
 {
-  home.packages = with pkgs; [ fuzzel ];
+  home.packages = with pkgs; [
+    fuzzel
+    papirus-icon-theme # icon theme used by fuzzel
+  ];
 
   xdg.configFile.fuzzel = {
     source = config.lib.file.mkOutOfStoreSymlink fuzzelConfig;
