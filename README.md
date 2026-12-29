@@ -49,7 +49,7 @@ and install it in you desktop.
 cd ~ && git clone git@github.com:whisperpine/nix-config.git
 
 # Create ".env" file from template.
-cd ~/.config/nix-config && cp example.env .env
+cd ~/nix-config && cp example.env .env
 # Edit .env (follow the comment inside).
 vim .env
 
