@@ -219,7 +219,6 @@ vim.lsp.enable {
   "gopls",
   "rumdl",
   "tombi",
-  "qmlls",
   "biome",
   "tsc",
   "html",

@@ -42,7 +42,6 @@ M.opts.formatters_by_ft = {
   hurl = { "hurlfmt" },
   toml = { "tombi" },
   zig = { "zigfmt" },
-  qml = { "qmlformat" },
   bash = { "shfmt" },
   zsh = { "shfmt" },
   sh = { "shfmt" },
