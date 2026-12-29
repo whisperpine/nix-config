@@ -138,6 +138,9 @@ M.opts = {
     gap = 1,
   },
   styles = {
+    notification = {
+      wo = { wrap = true },
+    },
     notification_history = {
       border = "single",
     },
