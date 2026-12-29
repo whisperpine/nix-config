@@ -14,6 +14,7 @@ let
     runner:
     pkgs.writeShellScript "github-runner-${runner}-chown-workdir.sh" ''
       chown --reference="$STATE_DIRECTORY" "$HOME"
+      chmod 0700 "$HOME"
     '';
   organization =
     { org, index }:
@@ -29,7 +30,10 @@ let
         tokenFile = config.sops.secrets."github-runner-token/${org}/org".path;
         url = "https://github.com/${org}";
         workDir = workDir runner;
-        serviceOverrides.ExecStartPre = [ "+${chownWorkDir runner}" ];
+      };
+      systemd.services."github-runner-${runner}".serviceConfig = {
+        ExecStartPre = lib.mkBefore [ "+${chownWorkDir runner}" ];
+        Restart = lib.mkForce "always";
       };
       systemd.tmpfiles.rules = [ "d ${workDir runner} 0700 root root -" ];
     };
@@ -47,7 +51,10 @@ let
         tokenFile = config.sops.secrets."github-runner-token/whisperpine/${repo}".path;
         url = "https://github.com/whisperpine/${repo}";
         workDir = workDir runner;
-        serviceOverrides.ExecStartPre = [ "+${chownWorkDir runner}" ];
+      };
+      systemd.services."github-runner-${runner}".serviceConfig = {
+        ExecStartPre = lib.mkBefore [ "+${chownWorkDir runner}" ];
+        Restart = lib.mkForce "always";
       };
       systemd.tmpfiles.rules = [ "d ${workDir runner} 0700 root root -" ];
     };
