@@ -29,7 +29,7 @@ let
       environment.systemPackages = with pkgs; [
         neovim
         xdg-utils # wsl specific
-        wslu # wsl specific
+        wsl-open # open files and URLs in Windows from WSL
       ];
       # Provide libraries for unpatched dynamic binaries via nix-ld.
       programs.nix-ld.libraries = with pkgs; [ stdenv.cc.cc.lib ];
