@@ -1,7 +1,6 @@
 {
   pkgs,
   config,
-  # neovim-nightly-overlay,
   ...
 }:
 let
@@ -24,10 +23,7 @@ in
   ];
 
   home.packages = with pkgs; [
-    # Neovim in the stable channel.
     neovim
-    # # Neovim in the nightly channel.
-    # neovim-nightly-overlay.packages.${pkgs.system}.default
 
     # --- required by neovim plugins --- #
     tree-sitter # nvim-treesitter

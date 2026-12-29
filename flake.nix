@@ -23,8 +23,6 @@
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
     # To install waybar 15.0 in order to work around a bug in 16.0.
     nixpkgs-waybar.url = "github:NixOS/nixpkgs/e2ccecbf30866802b1db536246e0939eccbd7bfb";
-    # To install the nightly version of Neovim.
-    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     # Run unpatched dynamic binaries.
     nix-ld = {
       url = "github:Mic92/nix-ld";
