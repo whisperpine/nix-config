@@ -36,5 +36,8 @@ on_transcription = false
 [status]
 icon_theme = "nerd-font"
 
+[osd]
+enabled = false
+
 [integration]
 state_file = "auto"
