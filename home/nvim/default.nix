@@ -83,7 +83,6 @@ in
     lemminx # xml, svg
     helm-ls # helm
     zizmor # github actions
-    hyprls # hyprlang
     jinja-lsp # jinja
     vale # English
     texlab # latex

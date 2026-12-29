@@ -216,7 +216,6 @@ vim.lsp.enable {
   "svelte",
   "buf_ls",
   "clangd",
-  "hyprls",
   "gopls",
   "rumdl",
   "tombi",
