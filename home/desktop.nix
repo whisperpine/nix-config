@@ -22,7 +22,7 @@
     fluxcd # gitops for kubernetes
 
     # --- dev tools --- #
-    python314 # python 13
+    python314 # python 3.14
     uv # python package manager
     kondo # clean unneeded files from projects
     hyperfine # command-line benchmarking tool

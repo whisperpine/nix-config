@@ -10,8 +10,7 @@
     powerManagement.enable = true;
     # Enable kernel modesetting when using the NVIDIA proprietary driver.
     modesetting.enable = true;
-    # Making sure to use the proprietary drivers until the following issue is fixed:
-    # https://github.com/NVIDIA/open-gpu-kernel-modules/issues/472
+    # Use NVIDIA's open kernel modules.
     open = true;
     # Specify a the driver branch. Options:
     # production, new_feature, beta, stable, latest, bleeding_edge, legacy_580, vulkan_beta
