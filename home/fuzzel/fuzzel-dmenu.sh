@@ -2,7 +2,7 @@
 
 # Purpose: search something and open in the browser
 # Usage: sh path/to/fuzzel-dmenu.sh
-# Dependencies: fuzzel, xdg-open
+# Dependencies: fuzzel, xdg-open, jq
 # Date: 2025-12-18
 # Author: Yusong
 
@@ -81,8 +81,8 @@ engine_name=$(printf "%s\n" "${!engines[@]}" | fuzzel --dmenu --prompt "Search o
 query=$(fuzzel --dmenu --width 50 --lines 0 --prompt "$engine_name: ")
 # Exit if the query is empty.
 [ -z "$query" ] && exit
-# URL encode the query handling spaces.
-encoded_query=$(printf '%s' "$query" | sed 's/ /+/g')
+# URL encode the query.
+encoded_query=$(printf '%s' "$query" | jq -sRr @uri)
 
 # Open the browser.
 xdg-open "${engines[$engine_name]}$encoded_query"
