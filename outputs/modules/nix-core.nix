@@ -1,7 +1,6 @@
 {
   self,
   system,
-  username,
   ...
 }:
 # ---------- nix-core configs ---------- #
@@ -36,12 +35,6 @@
     EDITOR = "nvim";
     PYTHON_HISTORY = "/dev/null"; # disable ~/.python_history
     ZK_SHELL = "bash"; # used by the `zk` command
-    # Tells the dynamic link loader where to search for shared libraries (".so" files):
-    # - Pytorch requires "/run/opengl-driver/lib" to make cuda available.
-    LD_LIBRARY_PATH = "/run/opengl-driver/lib";
-    # SHELL = "/etc/profiles/per-user/${username}/bin/nu";
-    SHELL = "/etc/profiles/per-user/${username}/bin/zsh";
-    # SHELL = "/sbin/bash";
   };
 
   # Optimizes storage.

@@ -4,6 +4,10 @@
   # Enables builds with CUDA support with a nixpkgs wide configuration.
   nixpkgs.config.cudaSupport = true;
 
+  # Expose the NVIDIA/OpenGL driver libraries to CUDA/PyTorch users.
+  # NixOS joins list values with ":".
+  environment.sessionVariables.LD_LIBRARY_PATH = [ "/run/opengl-driver/lib" ];
+
   # Nvidia GPU configs.
   hardware.nvidia = {
     # Enable experimental power management through systemd.
