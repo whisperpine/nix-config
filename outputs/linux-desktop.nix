@@ -24,6 +24,8 @@ let
   configuration =
     { pkgs, ... }:
     {
+      # NixOS release from which stateful data defaults were taken.
+      system.stateVersion = "26.11";
       # Bootloader.
       boot.loader.systemd-boot.enable = true;
       boot.loader.efi.canTouchEfiVariables = true;

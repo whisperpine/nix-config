@@ -17,14 +17,14 @@ let
       inherit system;
       config.allowUnfree = true;
     };
-    # Allow unfree software to be installed.
-    nixpkgs.config.allowUnfree = true;
     # Inhereit variables define above.
     inherit username;
   };
   configuration =
     { pkgs, ... }:
     {
+      # Allow unfree software to be installed.
+      nixpkgs.config.allowUnfree = true;
       # Install packages in operating system.
       environment.systemPackages = with pkgs; [
         neovim

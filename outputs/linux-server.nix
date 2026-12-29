@@ -16,14 +16,16 @@ let
       inherit system;
       config.allowUnfree = true;
     };
-    # Allow unfree software to be installed.
-    nixpkgs.config.allowUnfree = true;
     # Inhereit variables define above.
     inherit username;
   };
   configuration =
     { pkgs, ... }:
     {
+      # Allow unfree software to be installed.
+      nixpkgs.config.allowUnfree = true;
+      # NixOS release from which stateful data defaults were taken.
+      system.stateVersion = "26.11";
       # Install packages in operating system.
       environment.systemPackages = with pkgs; [ neovim ];
       # Provide libraries for unpatched dynamic binaries via nix-ld.

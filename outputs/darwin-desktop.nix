@@ -16,19 +16,19 @@ let
       inherit system;
       config.allowUnfree = true;
     };
-    # Allow unfree software to be installed.
-    nixpkgs.config.allowUnfree = true;
     # Inhereit variables define above.
     inherit username;
   };
   configuration =
-    { lib, pkgs, ... }:
+    { pkgs, ... }:
     {
+      # Allow unfree software to be installed.
+      nixpkgs.config.allowUnfree = true;
       system = {
         # Set Git commit hash for darwin-version.
         configurationRevision = self.rev or self.dirtyRev or null;
         # Used for backwards compatibility.
-        stateVersion = lib.mkForce 5;
+        stateVersion = 5;
       };
       # This is important to find command path (e.g. nix, darwin-rebuild).
       programs.zsh.enable = true;
