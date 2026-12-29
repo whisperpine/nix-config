@@ -10,7 +10,7 @@ let
   voxtypeConfig = "${repoDir}/home/voxtype/config.toml";
 in
 {
-  home.packages = with pkgs; [ voxtype ];
+  home.packages = with pkgs; [ voxtype-vulkan ];
 
   xdg.configFile.voxtype = {
     source = config.lib.file.mkOutOfStoreSymlink voxtypeConfig;
