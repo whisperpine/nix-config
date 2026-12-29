@@ -63,7 +63,6 @@ nixpkgs.lib.nixosSystem {
     ./modules/google-chrome.nix
     ./modules/services/journald.nix
     ./modules/services/k3s.nix
-    ./modules/wireguard.nix
     ./modules/binfmt.nix
     ./modules/docker.nix
     ./modules/fonts.nix
