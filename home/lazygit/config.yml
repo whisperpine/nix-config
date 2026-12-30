@@ -4,6 +4,9 @@ gui:
   # One of 'rounded' (default) | 'single' | 'double' | 'hidden'
   border: single
 
+  # Show staged and unstaged changes in one section.
+  separateStagedAndUnstagedFiles: false
+
   # Config relating to colors and styles.
   # See https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md#color-attributes
   theme:
