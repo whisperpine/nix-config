@@ -13,7 +13,6 @@ in
   sops.defaultSopsFile = ../../secrets/encrypted.yaml;
   # This is using an age key that is expected to already be in the filesystem.
   sops.age.keyFile = keyFile;
-
   # Set system-wide environment variables.
   # Note: changes on these env vars need system reboot to take effect.
   # Note: ./nix-core.nix stores other env vars.
@@ -21,5 +20,21 @@ in
     # This is required to override the default path.
     # https://github.com/getsops/sops?tab=readme-ov-file#23encrypting-using-age
     SOPS_AGE_KEY_FILE = keyFile;
+  };
+
+  # Dummy secrets used to demonstrate sops.templates.
+  sops.secrets."example-api-key" = { };
+  sops.secrets."example-api-token" = { };
+
+  # Renders /run/secrets/rendered/env-from-sops-nix at activation time with the
+  # placeholder values substituted by sops-nix. To learn how to expose them in
+  # interactive shells, see ".zshrc" and ".bashrc".
+  sops.templates."env-from-sops-nix" = {
+    owner = username;
+    mode = "0400";
+    content = ''
+      EXAMPLE_API_KEY=${config.sops.placeholder."example-api-key"}
+      EXAMPLE_API_TOKEN=${config.sops.placeholder."example-api-token"}
+    '';
   };
 }

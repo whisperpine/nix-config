@@ -41,3 +41,14 @@ _set_zellij_pane_title() {
   echo -n -e "\033]0;${display_path}\007"
 }
 PROMPT_COMMAND="_set_zellij_pane_title${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+
+# ---------------------- #
+# sops template env vars
+# ---------------------- #
+
+# Example: load dummy environment variables rendered by sops.templates.
+if [[ -r /run/secrets/rendered/example-env ]]; then
+  set -a
+  source /run/secrets/rendered/env-from-sops-nix
+  set +a
+fi

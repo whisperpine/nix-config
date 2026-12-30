@@ -47,3 +47,14 @@ set_zellij_pane_title() {
 add-zsh-hook chpwd set_zellij_pane_title
 # `precmd` is a zsh hook that triggered before each prompt is displayed.
 add-zsh-hook precmd set_zellij_pane_title
+
+# ---------------------- #
+# sops template env vars
+# ---------------------- #
+
+# Example: load dummy environment variables rendered by sops.templates.
+if [[ -r /run/secrets/rendered/example-env ]]; then
+  set -a
+  source /run/secrets/rendered/env-from-sops-nix
+  set +a
+fi
