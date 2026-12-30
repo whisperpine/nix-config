@@ -65,7 +65,7 @@ chmod 600 ~/.config/sops/age/keys.txt
 
 # Here we go.
 nix --extra-experimental-features "nix-command flakes" \
-  run nixos-rebuild -- switch --sudo --impure --flake ~/nix-config
+  run nixos-rebuild -- switch --sudo --flake ~/nix-config
 
 # Use this simplified command to make changes to NixOS hereafter.
 just deploy
@@ -125,7 +125,7 @@ chmod 600 ~/.config/sops/age/keys.txt
 
 # Here we go.
 nix --extra-experimental-features "nix-command flakes" \
-  run nixos-rebuild -- switch --sudo --impure --flake ~/nix-config
+  run nixos-rebuild -- switch --sudo --flake ~/nix-config
 
 # Use this simplified command to make changes to NixOS hereafter.
 just deploy
@@ -158,7 +158,7 @@ sudo ln -s ~/nix-config /etc/nixos
 
 # Here we go.
 nix --extra-experimental-features "nix-command flakes" \
-  run nix-darwin -- switch --impure  --flake ~/nix-config
+  run nix-darwin -- switch --flake ~/nix-config
 
 # Use this simplified command to make changes to NixOS hereafter.
 just darwin

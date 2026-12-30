@@ -103,7 +103,7 @@ jobs:
           persist-credentials: false
       - uses: cachix/install-nix-action@v32
       - name: Run nix command
-        run: nix flake check --impure --all-systems
+        run: nix flake check --all-systems
 
   nixfmt-check:
     name: nixfmt check

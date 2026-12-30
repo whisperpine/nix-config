@@ -14,25 +14,19 @@ _default:
 [group("build")]
 boot:
   echo ${HOSTNAME}
-  nixos-rebuild boot --sudo \
-    --flake .#$HOSTNAME \
-    --impure
+  nixos-rebuild boot --sudo --flake .#$HOSTNAME
 
 # build and switch nixos (manually set HOSTNAME in .env)
 [group("build")]
 deploy:
   echo ${HOSTNAME}
-  nixos-rebuild switch --sudo \
-    --flake .#$HOSTNAME \
-    --impure
+  nixos-rebuild switch --sudo --flake .#$HOSTNAME
 
 # build and switch on darwin (manually set HOSTNAME in .env)
 [group("build")]
 darwin:
   echo ${HOSTNAME}
-  sudo darwin-rebuild switch \
-    --flake .#$HOSTNAME \
-    --impure
+  sudo darwin-rebuild switch --flake .#$HOSTNAME
 
 # -----
 # debug
@@ -44,8 +38,7 @@ debug:
   echo ${HOSTNAME}
   nixos-rebuild build --sudo \
     --show-trace --verbose \
-    --flake .#$HOSTNAME \
-    --impure
+    --flake .#$HOSTNAME
 
 # list generations and show profile history
 [group("debug")]
