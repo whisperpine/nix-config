@@ -1,6 +1,8 @@
 { pkgs, config, ... }:
 # ---------- wireguard configs ---------- #
 {
+  sops.secrets."wg0-private-key" = { };
+
   # Add "wireguard" kernel module.
   boot.kernelModules = [ "wireguard" ];
 

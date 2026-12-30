@@ -61,6 +61,12 @@ let
 in
 {
   config = lib.mkMerge [
+    {
+      # Tokens of GitHub runners.
+      sops.secrets."github-runner-token/everbid/org" = { };
+      sops.secrets."github-runner-token/whisperpine/business-email" = { };
+    }
+
     # ---------------------- #
     # organization "everbid"
     # ---------------------- #
@@ -91,12 +97,8 @@ in
     # --------------------- #
 
     (whisperpine {
-      repo = "typ";
+      repo = "business-email";
       index = "0";
     })
-    # (whisperpine {
-    #   repo = "business-email";
-    #   index = "0";
-    # })
   ];
 }
