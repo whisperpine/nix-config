@@ -10,6 +10,11 @@ M.init = function()
   dofile(vim.g.base46_cache .. "trouble")
 end
 
+M.config = function(_, opts)
+  require("trouble").setup(opts)
+  require("configs.trouble-treesitter").setup()
+end
+
 M.opts = {
   multiline = false, -- render multi-line messages
   warn_no_results = false, -- show a warning when there are no results
