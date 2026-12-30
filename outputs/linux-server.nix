@@ -41,7 +41,6 @@ nixpkgs.lib.nixosSystem {
     # This modules id defined above in "let" expression.
     configuration
 
-    ./modules/hardware/server.nix
     ./modules/nix-core.nix
     ./modules/host-users.nix
     ./modules/services/journald.nix

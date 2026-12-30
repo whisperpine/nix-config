@@ -6,6 +6,7 @@ input@{
   sops-nix,
   nix-ld,
   system,
+  hardwareModule,
   ...
 }:
 let
@@ -57,6 +58,8 @@ nixpkgs.lib.nixosSystem {
   modules = [
     # This modules id defined above in "let" expression.
     configuration
+    # Auto generated hardware config (DO NOT MODIFY).
+    hardwareModule
 
     ./modules/nix-core.nix
     ./modules/host-users.nix
@@ -70,8 +73,6 @@ nixpkgs.lib.nixosSystem {
     ./modules/i18n.nix
     ./modules/xdg.nix
 
-    # Auto generated hardware configs (DO NOT MODIFY).
-    ./modules/hardware/yunix.nix
     # Nvidia GPU configs.
     ./modules/hardware/nvidia.nix
 

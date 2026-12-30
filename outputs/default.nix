@@ -30,33 +30,7 @@
       // {
         hostname = "yunix";
         system = "x86_64-linux";
-      }
-    );
-
-    # NixOS desktop aarch64.
-    "yunixa" = import ./linux-desktop.nix (
-      inputs
-      // {
-        hostname = "yunixa";
-        system = "aarch64-linux";
-      }
-    );
-
-    # NixOS server x86_64.
-    "snix" = import ./linux-server.nix (
-      inputs
-      // {
-        hostname = "snix";
-        system = "x86_64-linux";
-      }
-    );
-
-    # NixOS server aarch64.
-    "snixa" = import ./linux-server.nix (
-      inputs
-      // {
-        hostname = "snixa";
-        system = "aarch64-linux";
+        hardwareModule = ./modules/hardware/yunix.nix;
       }
     );
   };
