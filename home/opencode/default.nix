@@ -1,4 +1,4 @@
-{ config, ... }:
+{ pkgs, config, ... }:
 # --- ai coding agent --- #
 let
   repoDir = builtins.getEnv "PWD";
@@ -10,8 +10,7 @@ let
   pluginsDir = "${repoDir}/home/opencode/plugins";
 in
 {
-  # Note: opencode is installed globally by bun for the latest version.
-  # home.packages = with pkgs; [ opencode ];
+  home.packages = with pkgs; [ opencode ];
 
   xdg.configFile.opencode = {
     source = config.lib.file.mkOutOfStoreSymlink opencodeConfig;

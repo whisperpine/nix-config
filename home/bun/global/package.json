@@ -1,9 +1,1 @@
-{
-  "dependencies": {
-    "@opencode/cli": "^2.6.6",
-    "vscode-langservers-extracted": "^4.10.0"
-  },
-  "trustedDependencies": [
-    "@opencode/cli"
-  ]
-}
+{}

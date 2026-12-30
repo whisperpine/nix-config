@@ -63,7 +63,9 @@ in
     # https://github.com/neovim/nvim-lspconfig
     dockerfile-language-server # dockerfile
     graphql-language-service-cli # graphql
-    # vscode-langservers-extracted # json, css, html
+    vscode-html-languageserver # html
+    vscode-json-languageserver # json
+    vscode-css-languageserver # css
     typescript # typescript, javascript
     tailwindcss-language-server # tailwind css
     ansible-language-server # ansible
