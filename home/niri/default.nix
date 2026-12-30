@@ -1,6 +1,10 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 let
-  repoDir = builtins.getEnv "PWD";
   niriConfig = "${repoDir}/home/niri";
 in
 {

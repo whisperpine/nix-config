@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- toolkit for js and ts --- #
 let
-  repoDir = builtins.getEnv "PWD";
   bunPath = "${repoDir}/home/bun/global";
 in
 {

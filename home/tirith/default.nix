@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- shell security guard --- #
 let
-  repoDir = builtins.getEnv "PWD";
   tirithConfig = "${repoDir}/home/tirith/policy.yaml";
 in
 {

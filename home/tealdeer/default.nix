@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- fast tldr implementation --- #
 let
-  repoDir = builtins.getEnv "PWD";
   tealdeerConfig = "${repoDir}/home/tealdeer/config.toml";
 in
 {

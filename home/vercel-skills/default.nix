@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- agent skills tool --- #
 let
-  repoDir = builtins.getEnv "PWD";
   symlink = config.lib.file.mkOutOfStoreSymlink;
   skillLockPath = "${repoDir}/home/vercel-skills/.skill-lock.json";
 in

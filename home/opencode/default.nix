@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- ai coding agent --- #
 let
-  repoDir = builtins.getEnv "PWD";
   opencodeConfig = "${repoDir}/home/opencode/opencode.jsonc";
   cliConfig = "${repoDir}/home/opencode/cli.json";
   agentsDir = "${repoDir}/home/opencode/agents";

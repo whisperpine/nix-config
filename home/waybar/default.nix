@@ -1,7 +1,11 @@
-{ config, pkgs-waybar, ... }:
+{
+  config,
+  pkgs-waybar,
+  repoDir,
+  ...
+}:
 # --- customizable wayland bar --- #
 let
-  repoDir = builtins.getEnv "PWD";
   waybarConfig = "${repoDir}/home/waybar";
 in
 {

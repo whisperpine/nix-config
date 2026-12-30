@@ -1,6 +1,5 @@
-{ config, ... }:
+{ config, repoDir, ... }:
 let
-  repoDir = builtins.getEnv "PWD";
   mpvConfig = "${repoDir}/home/mpv/mpv.conf";
 in
 {

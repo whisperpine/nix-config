@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- OLAP embedded database --- #
 let
-  repoDir = builtins.getEnv "PWD";
   duckdbConfig = "${repoDir}/home/duckdb/.duckdbrc";
 in
 {

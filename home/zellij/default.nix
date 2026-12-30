@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- terminal multiplexer --- #
 let
-  repoDir = builtins.getEnv "PWD";
   zellijConfig = "${repoDir}/home/zellij/config.kdl";
 in
 {

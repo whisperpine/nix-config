@@ -2,11 +2,11 @@
   pkgs,
   lib,
   config,
+  repoDir,
   ...
 }:
 # --- voice-to-text --- #
 let
-  repoDir = builtins.getEnv "PWD";
   voxtypeConfig = "${repoDir}/home/voxtype/config.toml";
 in
 {

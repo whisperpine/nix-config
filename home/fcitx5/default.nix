@@ -2,11 +2,11 @@
   pkgs,
   lib,
   config,
+  repoDir,
   ...
 }:
 # --- i18n input method --- #
 let
-  repoDir = builtins.getEnv "PWD";
   fcitx5Config = "${repoDir}/home/fcitx5";
   fcitx5Package = pkgs.kdePackages.fcitx5-with-addons.override {
     addons = with pkgs; [

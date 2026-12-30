@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- git configs and extensions --- #
 let
-  repoDir = builtins.getEnv "PWD";
   gitconfig = "${repoDir}/home/git/.gitconfig";
   allowedSigners = "${repoDir}/home/git/allowed_signers";
   gitThemesConfig = "${repoDir}/home/git/themes.gitconfig";

@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- terminal emulator --- #
 let
-  repoDir = builtins.getEnv "PWD";
   alacrittyConfig = "${repoDir}/home/alacritty/alacritty.toml";
 in
 {

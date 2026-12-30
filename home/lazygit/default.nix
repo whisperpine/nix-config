@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- tui for git --- #
 let
-  repoDir = builtins.getEnv "PWD";
   lazygitConfig = "${repoDir}/home/lazygit/config.yml";
 in
 {

@@ -1,6 +1,10 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 let
-  repoDir = builtins.getEnv "PWD";
   hyprlockConfig = "${repoDir}/home/hyprlock/hyprlock.conf";
 in
 {

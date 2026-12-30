@@ -1,10 +1,10 @@
 {
   pkgs,
   config,
+  repoDir,
   ...
 }:
 let
-  repoDir = builtins.getEnv "PWD";
   # Path to your nvim config directory.
   # NOTE: It should be a string on behalf of the full path. If a path is used
   # (e.g. `../nvim`), the files will be linked to nix store statically instead

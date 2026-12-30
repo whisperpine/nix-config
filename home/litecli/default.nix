@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- cli for sqlite --- #
 let
-  repoDir = builtins.getEnv "PWD";
   litecliConfig = "${repoDir}/home/litecli/config";
 in
 {

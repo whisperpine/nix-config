@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- app launcher --- #
 let
-  repoDir = builtins.getEnv "PWD";
   fuzzelConfig = "${repoDir}/home/fuzzel/fuzzel.ini";
   fuzzelDmenu = "${repoDir}/home/fuzzel/fuzzel-dmenu.sh";
   fuzzelDict = "${repoDir}/home/fuzzel/fuzzel-dict.sh";

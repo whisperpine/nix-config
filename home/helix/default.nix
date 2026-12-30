@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- modal text editor --- #
 let
-  repoDir = builtins.getEnv "PWD";
   helixConfig = "${repoDir}/home/helix/config.toml";
 in
 {

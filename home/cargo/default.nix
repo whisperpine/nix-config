@@ -1,7 +1,6 @@
-{ config, ... }:
+{ config, repoDir, ... }:
 # --- cargo configs --- #
 let
-  repoDir = builtins.getEnv "PWD";
   cargoConfig = "${repoDir}/home/cargo/config.toml";
 in
 {

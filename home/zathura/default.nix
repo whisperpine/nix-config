@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- keyboard-first pdf reader --- #
 let
-  repoDir = builtins.getEnv "PWD";
   zathurarc = "${repoDir}/home/zathura/zathurarc";
 in
 {

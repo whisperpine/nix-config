@@ -1,9 +1,13 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- onedrive client for linux --- #
 # To learn how to use, refer to the official docs:
 # https://github.com/abraunegg/onedrive/blob/master/docs/usage.md
 let
-  repoDir = builtins.getEnv "PWD";
   onedriveConfig = "${repoDir}/home/onedrive/config";
   syncListConfig = "${repoDir}/home/onedrive/sync_list";
 in

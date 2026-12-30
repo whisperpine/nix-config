@@ -1,7 +1,6 @@
-{ config, ... }:
+{ config, repoDir, ... }:
 # --- cli for postgresql --- #
 let
-  repoDir = builtins.getEnv "PWD";
   pgcliConfig = "${repoDir}/home/pgcli/config";
 in
 {

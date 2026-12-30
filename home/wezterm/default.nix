@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- terminal emulator --- #
 let
-  repoDir = builtins.getEnv "PWD";
   weztermConfig = "${repoDir}/home/wezterm";
 in
 {

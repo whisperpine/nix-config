@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- cargo configs --- #
 let
-  repoDir = builtins.getEnv "PWD";
   sccacheConfig = "${repoDir}/home/sccache/config";
 in
 {

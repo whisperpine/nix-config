@@ -1,6 +1,5 @@
-{ config, ... }:
+{ config, repoDir, ... }:
 let
-  repoDir = builtins.getEnv "PWD";
   skillsPath = "${repoDir}/home/skills";
   symlink = config.lib.file.mkOutOfStoreSymlink;
 in

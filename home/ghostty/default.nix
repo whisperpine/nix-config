@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- terminal emulator --- #
 let
-  repoDir = builtins.getEnv "PWD";
   ghosttyConfig = "${repoDir}/home/ghostty/config";
 in
 {

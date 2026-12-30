@@ -1,7 +1,6 @@
-{ config, ... }:
+{ config, repoDir, ... }:
 # --- azure-cli configs --- #
 let
-  repoDir = builtins.getEnv "PWD";
   azureConfig = "${repoDir}/home/azure/config";
 in
 {

@@ -1,7 +1,11 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  repoDir,
+  ...
+}:
 # --- terminal file manager --- #
 let
-  repoDir = builtins.getEnv "PWD";
   yaziConfig = "${repoDir}/home/yazi";
   mklink = config.lib.file.mkOutOfStoreSymlink;
 in

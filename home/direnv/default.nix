@@ -1,7 +1,6 @@
-{ config, ... }:
+{ config, repoDir, ... }:
 # --- manage dir-based env vars --- #
 let
-  repoDir = builtins.getEnv "PWD";
   direnvConfig = "${repoDir}/home/direnv/direnv.toml";
 in
 {
