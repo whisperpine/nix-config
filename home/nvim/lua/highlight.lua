@@ -26,6 +26,11 @@ for _, level in ipairs { "Trace", "Debug", "Info", "Warn", "Error" } do
   hl(0, "SnacksNotifier" .. level, notifier_hl)
 end
 
+----- TOML -----
+-- Let Treesitter and injected languages highlight strings instead of tombi's
+-- semantic string token (which would also cover embedded mise.toml scripts).
+hl(0, "@lsp.type.string.toml", { link = "" })
+
 ----- Nix -----
 hl(0, "@lsp.type.operator.nix", { link = "" })
 hl(0, "@lsp.type.property.nix", { link = "" })
