@@ -1,0 +1,4 @@
+patch:
+  switches/@0/reset: 0 # keep Rime in Chinese mode by default
+  switches/@1/reset: 1 # default to English punctuation
+  switches/@3/reset: 0 # keep emoji off by default
