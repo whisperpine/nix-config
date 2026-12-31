@@ -46,6 +46,9 @@
     age # a modern encryption tool
     sops # secrets operations
 
+    prek # better pre-commit
+    just # just a command runner
+    cocogitto # conventional commit toolkit
     sqlite # embedded OLTP database
     tree # show a directory as a tree
     ouch # compression and decompression

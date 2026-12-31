@@ -17,12 +17,6 @@ forEachSupportedSystem (
   { pkgs }:
   {
     default = pkgs.mkShellNoCC {
-      # The Nix packages installed in the dev environment.
-      packages = with pkgs; [
-        just # just a command runner
-        cocogitto # conventional commit toolkit
-        prek # better pre-commit
-      ];
       # The shell script executed when the environment is activated.
       shellHook = /* sh */ ''
         # Print the last modified date of "flake.lock".
