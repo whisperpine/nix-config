@@ -178,7 +178,7 @@ make sure *~/.config/sops/age/keys.txt* exists.
 
 ```sh
 # decrypt and edit the encrypted file
-sops secrets/encrypted.yaml
+sops secrets.yaml
 ```
 
 ## Code Structure

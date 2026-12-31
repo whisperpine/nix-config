@@ -10,7 +10,7 @@ let
   keyFile = "${homePath}/.config/sops/age/keys.txt";
 in
 {
-  sops.defaultSopsFile = ../../secrets/encrypted.yaml;
+  sops.defaultSopsFile = ../../secrets.yaml;
   # This is using an age key that is expected to already be in the filesystem.
   sops.age.keyFile = keyFile;
   # Set system-wide environment variables.
