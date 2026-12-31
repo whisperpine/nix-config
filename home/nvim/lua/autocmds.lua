@@ -28,6 +28,7 @@ autocmd({ "UIEnter", "BufReadPost", "BufNewFile" }, {
 autocmd("BufRead", {
   group = augroup("DirFileReadonly", { clear = true }),
   pattern = {
+    "**/.rustup/toolchains/**",
     "**/.local/share/nvim/lazy/**",
     "**/.cargo/registry/**",
     "**/node_modules/**",
