@@ -1,6 +1,6 @@
 patch:
   __include: rime_ice_suggestion:/
-  menu/page_size: 6
+  menu/page_size: 5
   # Use Fcitx5's Super+space to switch English/Chinese. Disable Rime's own
   # Latin mode shortcuts so Rime can never get stuck in ASCII mode.
   ascii_composer/switch_key/Shift_L: noop
