@@ -10,14 +10,19 @@
 # https://search.nixos.org/options?channel=unstable&query=github-runner
 let
   workDir = runner: "/var/lib/github-runner-work/${runner}";
-  # Build tools needed by workflows running directly on the NixOS host:
+  # Tools needed by workflows running directly on the NixOS host:
   # - glibc.bin provides ldd for mise-action's cache key
-  # - gcc/binutils provide the C compiler and linker for Rust crates
-  buildTools = with pkgs; [
+  # - gcc/binutils/gnumake provide the C toolchain for Rust crates
+  # - curl/xz/zstd/unzip download and extract toolchains
+  runnerTools = with pkgs; [
     gcc
     binutils
     glibc.bin
     gnumake
+    curl
+    xz
+    zstd
+    unzip
   ];
   chownWorkDir =
     runner:
@@ -39,7 +44,7 @@ let
         tokenFile = config.sops.secrets."github-runner-token/${org}/org".path;
         url = "https://github.com/${org}";
         workDir = workDir runner;
-        extraPackages = buildTools;
+        extraPackages = runnerTools;
       };
       systemd.services."github-runner-${runner}".serviceConfig = {
         ExecStartPre = lib.mkBefore [ "+${chownWorkDir runner}" ];
@@ -61,7 +66,7 @@ let
         tokenFile = config.sops.secrets."github-runner-token/whisperpine/${repo}".path;
         url = "https://github.com/whisperpine/${repo}";
         workDir = workDir runner;
-        extraPackages = buildTools;
+        extraPackages = runnerTools;
       };
       systemd.services."github-runner-${runner}".serviceConfig = {
         ExecStartPre = lib.mkBefore [ "+${chownWorkDir runner}" ];
