@@ -19,15 +19,15 @@ next round.
 Format a round like so:
 
 ```text
-❓ *Q1* - *<question title>*: <question body, might be multiple paragraphs, including multiple choices>
+*Q1* - *<question title>*: <question body, might be multiple paragraphs, including multiple choices>
 
-➡️ <your recommended answer>
+<your recommended answer>
 
 ---
 
-❓ *Q2* - *<question title>*: <question body, might be multiple paragraphs, including multiple choices>
+*Q2* - *<question title>*: <question body, might be multiple paragraphs, including multiple choices>
 
-➡️ <your recommended answer>
+<your recommended answer>
 ```
 
 Word each question so "yes" accepts your recommended answer.
