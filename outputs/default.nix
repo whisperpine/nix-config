@@ -3,9 +3,6 @@ let
   repoDir = "/etc/nixos";
 in
 {
-  # "devShells" environment can be entered by `nix develop`.
-  devShells = import ./dev-shells.nix inputs;
-
   darwinConfigurations = {
     # mac mini.
     "creator" = import ./darwin-desktop.nix (

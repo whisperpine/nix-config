@@ -1,0 +1,14 @@
+[hooks]
+enter = '''
+# Prints the last modified date of "flake.lock".
+out=$(git log -1 --format='%cd %ct' --date=format:'%Y-%m-%d' \
+  -- flake.lock 2>/dev/null || true)
+if [ -n "$out" ]; then
+  printf '"flake.lock" last modified on: %s (%d days ago)\n' \
+    "${out% *}" "$(((EPOCHSECONDS - ${out##* }) / 86400))"
+fi
+# Installs git hooks managed by prek.
+prek install --quiet --git-dir .git
+# Installs packages required by opencode plugins.
+bun install --silent --cwd home/opencode/plugins
+'''
