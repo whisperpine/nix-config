@@ -6,6 +6,12 @@
   ...
 }:
 # --- i18n input method --- #
+# The relationship:
+#
+# Fcitx5 (framework/UI)
+# └── fcitx5-rime (addon)
+#     └── librime (engine)
+#         └── rime-ice + zhwiki/moegirl (schemas + dictionaries)
 let
   fcitx5Config = "${repoDir}/home/fcitx5";
   rimeIce = pkgs.rime-ice.overrideAttrs (old: {
