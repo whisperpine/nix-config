@@ -64,8 +64,8 @@ id = "tombi"
 name = "check toml files by tombi"
 language = "system"
 entry = """sh -c '\
-tombi format --check --error-on-warnings &&\
-tombi lint --error-on-warnings \
+tombi format --offline --check --error-on-warnings &&\
+tombi lint --offline --error-on-warnings \
 '"""
 pass_filenames = false
 priority = 100
