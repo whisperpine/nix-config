@@ -20,7 +20,7 @@ M = {
   },
 
   filters = {
-    custom = { "^\\.git$", "^\\.direnv$", "^\\.rumdl_cache$" },
+    custom = { "^\\.git$", "^\\.rumdl_cache$" },
     git_ignored = false,
   },
 
