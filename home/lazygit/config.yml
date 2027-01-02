@@ -25,3 +25,7 @@ gui:
     # Border color of non-focused windows.
     inactiveBorderColor:
       - blue
+
+git:
+  diffRenderers:
+    - command: delta --dark --paging=never
